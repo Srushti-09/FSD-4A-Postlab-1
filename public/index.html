@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Interface</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        body {
+            background-color: #0d1117;
+            color: #f0f6fc;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Animated background gradient */
+        .bg-glow {
+            position: absolute;
+            width: 150vw;
+            height: 150vh;
+            background: radial-gradient(circle at 50% 50%, rgba(100, 30, 150, 0.2) 0%, rgba(0, 150, 255, 0.1) 40%, rgba(13, 17, 23, 1) 70%);
+            animation: pulse-glow 15s ease-in-out infinite alternate;
+            z-index: 1;
+        }
+
+        @keyframes pulse-glow {
+            0% { transform: scale(1) translate(0, 0); }
+            50% { transform: scale(1.1) translate(-2%, 2%); }
+            100% { transform: scale(1) translate(2%, -2%); }
+        }
+
+        .container {
+            z-index: 10;
+            width: 100%;
+            max-width: 450px;
+            padding: 20px;
+        }
+
+        .glass-card {
+            background: rgba(20, 25, 35, 0.3);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.1), inset 0 0 10px rgba(0, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 40px;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .glass-card:hover {
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.2), inset 0 0 15px rgba(0, 255, 255, 0.1);
+            border: 1px solid rgba(0, 255, 255, 0.4);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+            letter-spacing: 2px;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 35px;
+        }
+
+        .input-group input,
+        .input-group select {
+            width: 100%;
+            padding: 10px 0;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            color: #f0f6fc;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s;
+        }
+        
+        .input-group select {
+            appearance: none;
+            cursor: pointer;
+        }
+        
+        .input-group select option {
+            background-color: #0d1117;
+            color: #f0f6fc;
+        }
+
+        .input-group label {
+            position: absolute;
+            top: 10px;
+            left: 0;
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.5);
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+
+        /* Bottom line expanding animation */
+        .input-group::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: cyan;
+            transition: all 0.4s ease;
+            box-shadow: 0 0 10px cyan;
+        }
+
+        .input-group input:focus::after,
+        .input-group input:valid::after,
+        .input-group select:focus::after,
+        .input-group select:valid::after {
+            width: 100%;
+        }
+        
+        /* The focus-within pseudo-class for the expanding line */
+        .input-group:focus-within::after {
+            width: 100%;
+            left: 0;
+        }
+
+        .input-group input:focus ~ label,
+        .input-group input:valid ~ label,
+        .input-group select:focus ~ label,
+        .input-group select:valid ~ label {
+            top: -20px;
+            font-size: 12px;
+            color: cyan;
+            text-shadow: 0 0 5px rgba(0, 255, 255, 0.5);
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: transparent;
+            border: 1px solid cyan;
+            color: cyan;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            cursor: pointer;
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.5), transparent);
+            transition: all 0.5s ease;
+            z-index: -1;
+        }
+        
+        button:hover {
+            color: #0d1117;
+            background: cyan;
+            box-shadow: 0 0 20px cyan, 0 0 40px rgba(0, 255, 255, 0.5);
+        }
+
+        button:hover::before {
+            left: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-glow"></div>
+    <div class="container">
+        <form class="glass-card" action="/submit" method="POST">
+            <h2>SYSTEM_REGISTER</h2>
+            
+            <div class="input-group">
+                <input type="text" id="name" name="name" required>
+                <label for="name">Student Name</label>
+            </div>
+            
+            <div class="input-group">
+                <select id="branch" name="branch" required>
+                    <option value="" disabled selected></option>
+                    <option value="Computer Engineering">Computer Engineering</option>
+                    <option value="Computer Science and Engineering">Computer Science and Engineering</option>
+                    <option value="Electronics and Computer Science">Electronics and Computer Science</option>
+                    <option value="Mechanical Engineering">Mechanical Engineering</option>
+                </select>
+                <label for="branch">Branch</label>
+            </div>
+            
+            <div class="input-group">
+                <select id="year" name="year" required>
+                    <option value="" disabled selected></option>
+                    <option value="First Year">First Year</option>
+                    <option value="Second Year">Second Year</option>
+                    <option value="Third Year">Third Year</option>
+                    <option value="Fourth Year">Fourth Year</option>
+                </select>
+                <label for="year">Year</label>
+            </div>
+            
+            <button type="submit">INITIALIZE</button>
+        </form>
+    </div>
+</body>
+</html>
